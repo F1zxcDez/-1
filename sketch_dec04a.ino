@@ -38,7 +38,7 @@ void setup() {
 
 void loop() {
   
-  // НОВОЕ: Проверка нажатия кнопки сброса
+
   if (digitalRead(resetBtn) == LOW) {
     raceStarted = false;
     raceFinished = false;
@@ -53,12 +53,12 @@ void loop() {
     
     lcd.clear();
     lcd.print("gotov");
-    delay(1000); // Задержка, чтобы не срабатывало 100 раз за секунду
+    delay(1000); 
   }
 
-  // Основной цикл гонки
+  
   if (!raceStarted && !raceFinished) {
-    // Светофор
+   
     digitalWrite(red, HIGH); digitalWrite(yellow, LOW); digitalWrite(green, LOW);
     lcd.clear(); lcd.print("Red 2s"); delay(2000);
 
